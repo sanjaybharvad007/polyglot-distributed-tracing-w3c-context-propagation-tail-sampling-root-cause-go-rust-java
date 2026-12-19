@@ -176,3 +176,78 @@ and one request becomes two unrelated traces. Nothing fails, and nothing reports
 
 The last-but-one row includes the 100 warm-up requests. The system test also checks the exact shape of
 the tree: each of the 11 spans has the parent the topology says it should have.
+
+### 3. The traces found two defects in the system that produced them
+
+The service-graph report joins each call's two sides: how long the caller waited and how long the callee
+worked. The difference is the gap. When the whole system first ran, one edge stood out (the table is from
+the experiment that reproduces it).
+
+| Call | Caller waits | Callee works | Gap |
+|---|---|---|---|
+| gateway → orders | 50.52 ms | 8.80 ms | **42.23 ms** |
+| orders → inventory | 4.21 ms | 3.37 ms | 0.80 ms |
+| orders → pricing | 3.31 ms | 2.68 ms | 0.62 ms |
+| inventory → notify | 2.26 ms | 1.09 ms | 1.17 ms |
+| pricing → ledger | 1.51 ms | 1.08 ms | 0.42 ms |
+
+Medians over 500 calls. The Python `orders` service reported 8.8 ms for a request that its caller waited
+50.5 ms for. Its own timing was honest: the 42 ms passed after it had finished. Python's `http.server`
+writes the response headers and the body as two small writes; the second waits for the first to be
+acknowledged, and the caller's operating system delays that acknowledgement. Sending the reply in one
+write brought the gap to 0.28 ms and the whole request from 52.0 ms to 10.2 ms.
+
+The same defect was then found in the Java node by the hop-cost experiment (next finding): two Java nodes
+talking to each other took 44.0 ms per request with nothing to do. The JDK's built-in HTTP server also
+writes headers and body separately. Setting `sun.net.httpserver.nodelay` brought it to 2.8 ms. In the
+default system the Java service is called by Python and showed no stall; I did not investigate why that
+caller is not affected.
+
+Both original behaviours are kept behind a switch (`split_reply=1`, `nodelay=0`) so the measurement can be
+repeated.
+
+### 4. What a traced hop costs in each language
+
+Two nodes of the same language, no work, one client, 900 requests after warm-up.
+
+![Request time through two nodes, tracing off and on](results/figures/hop_cost.png)
+
+| Language | Tracing off | Tracing on | Added |
+|---|---|---|---|
+| Rust | 0.36 ms | 0.49 ms | 0.13 ms |
+| Go | 0.31 ms | 0.60 ms | 0.29 ms |
+| TypeScript | 3.12 ms | 3.52 ms | 0.39 ms |
+| Python | 1.02 ms | 1.48 ms | 0.46 ms |
+| Ruby | 0.81 ms | 1.44 ms | 0.63 ms |
+| Java | 1.96 ms | 2.77 ms | 0.82 ms |
+
+Medians. "Added" covers creating three spans, sending one header, and competing for two cores with the
+export that happens after the reply. These are six small programs, so the column "tracing off" says more about how each was written than about its language; the Rust
+and Ruby servers, for instance, open a new connection for every call. The TypeScript figure is dominated
+by a timer: Node's `setTimeout(0)` still waits about a millisecond per node.
+
+### 5. Sampling: the cheap strategies lose exactly the traces that matter
+
+The same 2,000 requests were sent four times. 77 of them fail (a fault in `notify`) and 108 are slow (a
+40 ms fault in `pricing`).
+
+![Four sampling strategies](results/figures/sampling.png)
+
+| Strategy | Spans stored | Whole traces | Failed traces kept whole | Slow traces kept whole |
+|---|---|---|---|---|
+| Keep everything | 22,000 (100%) | 2,000 | 77 of 77 | 108 of 108 |
+| Head sampling 10%, decided once and passed on | 2,134 (9.7%) | 194 | 8 of 77 | 11 of 108 |
+| 10% decided by each service on its own | 2,380 (10.8%) | **0** | 0 of 77 | 0 of 108 |
+| Tail sampling: errors, slow, 3% of the rest | 2,574 (11.7%) | 234 | 77 of 77 | 108 of 108 |
+
+- **Head sampling** decides before anything is known about the request, so it keeps failures at the same
+  rate as everything else: one in ten.
+- **Independent sampling** is what happens when each team configures "10%" in its own service. It costs
+  slightly more than head sampling and yields fragments of 999 different traces and no complete one. The
+  chance that six independent 10% decisions all say yes is one in a million.
+- **Tail sampling** costs about the same as head sampling and keeps every failed and every slow trace.
+
+What tail sampling costs is memory in the collector and a delay before anything is written. It must hold
+every span of every unfinished trace, including those it will drop: at most 674 spans here against 143
+for head sampling, and 113,971 spans (10,361 traces) in the throughput test below. It also needs all
+spans of a trace to reach the same collector, which this single collector gets for free.
