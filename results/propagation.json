@@ -1,0 +1,285 @@
+{
+  "integrity": {
+    "requests": 3000,
+    "clients": 4,
+    "succeeded": 3000,
+    "traces_with_all_11_spans": 3000,
+    "traces_missing_entirely": 0,
+    "collector_whole": 3100,
+    "collector_in_pieces": 0,
+    "calls": 15500,
+    "callee_outside_caller": 0,
+    "spans_invalid": 0,
+    "client_p50_ms": 16.830438500164746,
+    "client_p95_ms": 23.788818999537398
+  },
+  "hop_cost": {
+    "go": {
+      "tracing_off": {
+        "p50_ms": 0.3115570002591994,
+        "p95_ms": 0.4542439993656444
+      },
+      "tracing_on": {
+        "p50_ms": 0.5972005005787651,
+        "p95_ms": 0.9339029497823501
+      },
+      "added_by_tracing_p50_ms": 0.28564350031956565
+    },
+    "python": {
+      "tracing_off": {
+        "p50_ms": 1.0170575001211546,
+        "p95_ms": 1.1014703501587064
+      },
+      "tracing_on": {
+        "p50_ms": 1.4790304999223736,
+        "p95_ms": 1.938908049669407
+      },
+      "added_by_tracing_p50_ms": 0.461972999801219
+    },
+    "java": {
+      "tracing_off": {
+        "p50_ms": 1.95539500009545,
+        "p95_ms": 6.026681249659304
+      },
+      "tracing_on": {
+        "p50_ms": 2.7742229999603296,
+        "p95_ms": 7.93724000077418
+      },
+      "added_by_tracing_p50_ms": 0.8188279998648795
+    },
+    "typescript": {
+      "tracing_off": {
+        "p50_ms": 3.122636000171042,
+        "p95_ms": 3.602546849651844
+      },
+      "tracing_on": {
+        "p50_ms": 3.5160740003448154,
+        "p95_ms": 4.224021550453471
+      },
+      "added_by_tracing_p50_ms": 0.3934380001737736
+    },
+    "rust": {
+      "tracing_off": {
+        "p50_ms": 0.3641879998212971,
+        "p95_ms": 0.45419684934131505
+      },
+      "tracing_on": {
+        "p50_ms": 0.4896769996776129,
+        "p95_ms": 0.8898739994037896
+      },
+      "added_by_tracing_p50_ms": 0.12548899985631579
+    },
+    "ruby": {
+      "tracing_off": {
+        "p50_ms": 0.8083974998953636,
+        "p95_ms": 1.1526029502874735
+      },
+      "tracing_on": {
+        "p50_ms": 1.4411065003514523,
+        "p95_ms": 1.9786209502399286
+      },
+      "added_by_tracing_p50_ms": 0.6327090004560887
+    },
+    "java, replies not sent at once (as first written)": {
+      "tracing_off": {
+        "p50_ms": 43.993254999804776,
+        "p95_ms": 48.10822990007182
+      },
+      "tracing_on": {
+        "p50_ms": 43.99985150030261,
+        "p95_ms": 48.058847000174865
+      },
+      "added_by_tracing_p50_ms": 0.006596500497835223
+    }
+  },
+  "stall": {
+    "two_writes": {
+      "client_p50_ms": 51.998151000134385,
+      "service_graph": [
+        {
+          "caller": "gateway",
+          "callee": "orders",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 50.522,
+          "callee_work_p50_ms": 8.796,
+          "gap_p50_ms": 42.232
+        },
+        {
+          "caller": "inventory",
+          "callee": "notify",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 2.26,
+          "callee_work_p50_ms": 1.089,
+          "gap_p50_ms": 1.169
+        },
+        {
+          "caller": "orders",
+          "callee": "inventory",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 4.206,
+          "callee_work_p50_ms": 3.37,
+          "gap_p50_ms": 0.8
+        },
+        {
+          "caller": "orders",
+          "callee": "pricing",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 3.308,
+          "callee_work_p50_ms": 2.677,
+          "gap_p50_ms": 0.624
+        },
+        {
+          "caller": "pricing",
+          "callee": "ledger",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 1.506,
+          "callee_work_p50_ms": 1.082,
+          "gap_p50_ms": 0.422
+        }
+      ],
+      "self_time": [
+        {
+          "service": "gateway",
+          "requests": 500,
+          "self_p50_ms": 1.106,
+          "self_p95_ms": 1.282,
+          "inclusive_p50_ms": 51.638
+        },
+        {
+          "service": "inventory",
+          "requests": 500,
+          "self_p50_ms": 1.117,
+          "self_p95_ms": 1.225,
+          "inclusive_p50_ms": 3.37
+        },
+        {
+          "service": "ledger",
+          "requests": 500,
+          "self_p50_ms": 1.082,
+          "self_p95_ms": 1.109,
+          "inclusive_p50_ms": 1.082
+        },
+        {
+          "service": "notify",
+          "requests": 500,
+          "self_p50_ms": 1.089,
+          "self_p95_ms": 1.116,
+          "inclusive_p50_ms": 1.089
+        },
+        {
+          "service": "orders",
+          "requests": 500,
+          "self_p50_ms": 1.097,
+          "self_p95_ms": 1.122,
+          "inclusive_p50_ms": 8.796
+        },
+        {
+          "service": "pricing",
+          "requests": 500,
+          "self_p50_ms": 1.158,
+          "self_p95_ms": 1.342,
+          "inclusive_p50_ms": 2.677
+        }
+      ]
+    },
+    "one_write": {
+      "client_p50_ms": 10.191410499828635,
+      "service_graph": [
+        {
+          "caller": "gateway",
+          "callee": "orders",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 8.704,
+          "callee_work_p50_ms": 8.38,
+          "gap_p50_ms": 0.281
+        },
+        {
+          "caller": "inventory",
+          "callee": "notify",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 2.111,
+          "callee_work_p50_ms": 1.087,
+          "gap_p50_ms": 1.016
+        },
+        {
+          "caller": "orders",
+          "callee": "inventory",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 3.951,
+          "callee_work_p50_ms": 3.232,
+          "gap_p50_ms": 0.674
+        },
+        {
+          "caller": "orders",
+          "callee": "pricing",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 3.208,
+          "callee_work_p50_ms": 2.607,
+          "gap_p50_ms": 0.571
+        },
+        {
+          "caller": "pricing",
+          "callee": "ledger",
+          "calls": 500,
+          "failed": 0,
+          "caller_wait_p50_ms": 1.45,
+          "callee_work_p50_ms": 1.082,
+          "gap_p50_ms": 0.366
+        }
+      ],
+      "self_time": [
+        {
+          "service": "gateway",
+          "requests": 500,
+          "self_p50_ms": 1.119,
+          "self_p95_ms": 1.474,
+          "inclusive_p50_ms": 9.849
+        },
+        {
+          "service": "inventory",
+          "requests": 500,
+          "self_p50_ms": 1.115,
+          "self_p95_ms": 1.186,
+          "inclusive_p50_ms": 3.232
+        },
+        {
+          "service": "ledger",
+          "requests": 500,
+          "self_p50_ms": 1.082,
+          "self_p95_ms": 1.102,
+          "inclusive_p50_ms": 1.082
+        },
+        {
+          "service": "notify",
+          "requests": 500,
+          "self_p50_ms": 1.087,
+          "self_p95_ms": 1.104,
+          "inclusive_p50_ms": 1.087
+        },
+        {
+          "service": "orders",
+          "requests": 500,
+          "self_p50_ms": 1.094,
+          "self_p95_ms": 1.116,
+          "inclusive_p50_ms": 8.38
+        },
+        {
+          "service": "pricing",
+          "requests": 500,
+          "self_p50_ms": 1.147,
+          "self_p95_ms": 1.25,
+          "inclusive_p50_ms": 2.607
+        }
+      ]
+    }
+  }
+}
