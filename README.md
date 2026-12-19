@@ -251,3 +251,63 @@ What tail sampling costs is memory in the collector and a delay before anything 
 every span of every unfinished trace, including those it will drop: at most 674 spans here against 143
 for head sampling, and 113,971 spans (10,361 traces) in the throughput test below. It also needs all
 spans of a trace to reach the same collector, which this single collector gets for free.
+
+### 6. A service's request time blames its callers; its own time does not
+
+A fault was put into each service in turn. The analysis saw only the spans.
+
+![Rank of the faulty service under each method](results/figures/rootcause.png)
+
+| Fault in | Slow: rank by request time | Slow: rank by own time | Failing: rank by error spans | Failing: rank by where errors start |
+|---|---|---|---|---|
+| gateway | 1 | 1 | 1 | 1 |
+| orders | 2 | 1 | 2 | 1 |
+| inventory | 2 | 1 | 3 | 1 |
+| pricing | 1 | 1 | 3 | 1 |
+| notify | 4 | 1 | 4 | 1 |
+| ledger | 4 | 1 | 4 | 1 |
+| **Named correctly** | **2 of 6** | **6 of 6** | **1 of 6** | **6 of 6** |
+
+A service's request time includes the time it waits for the services below it. When `ledger` is 40 ms
+slow, `pricing`, `orders` and `gateway` are each 40 ms slow too, and a per-service latency chart shows
+four services degrading together with nothing to tell them apart. Subtracting the time spent waiting
+leaves only `ledger`.
+
+Errors behave the same way, more sharply. Each service above the failing one records two error spans (its
+failed call and its own failed request) while the failing one records one, so counting error spans ranks
+the cause last among the services involved. The cause is the service whose request failed although none
+of its own calls did.
+
+The faults here are simple: one service, a fixed 40 ms or a plain failure. Two simultaneous faults, or a
+slow service that makes its callers time out, would be harder and were not tried.
+
+### 7. Clock offsets of hundreds of milliseconds are recovered to a fraction of a millisecond
+
+Each service's clock was set wrong by a random amount between -250 and +250 ms.
+
+| Service | True offset from gateway | Estimated | Error |
+|---|---|---|---|
+| orders | 320 ms | 320.037 ms | 0.037 ms |
+| inventory | -88 ms | -87.991 ms | 0.009 ms |
+| pricing | 37 ms | 37.107 ms | 0.107 ms |
+| notify | 168 ms | 168.114 ms | 0.114 ms |
+| ledger | -141 ms | -140.832 ms | 0.168 ms |
+
+Before correction, the callee's span lay outside the caller's span in 2,000 of 2,000 calls: replies
+arriving before their requests. After correction, in none.
+
+The method assumes a request and its reply take equally long on the wire. The errors above are that
+assumption failing slightly, and they do not come from the offsets: a control run with every clock right
+gave "offsets" of up to 0.173 ms in the same pattern. On one machine the asymmetry is a fraction of a
+millisecond. Across a real network it would be larger, and the method's error with it.
+
+### 8. The collector takes in about 300,000 spans per second
+
+440,000 spans in batches of 1,100, sent by two Python threads.
+
+| Mode | Spans per second | Written to disk | Most spans held in memory |
+|---|---|---|---|
+| Keep everything | 300,000 | 100% (97 MB) | 105,809 |
+| Tail sampling, 5% of healthy traces | 338,000 | 6.8% (6.7 MB) | 113,971 |
+
+The sender is part of the measurement, so these are lower bounds. One run each.
