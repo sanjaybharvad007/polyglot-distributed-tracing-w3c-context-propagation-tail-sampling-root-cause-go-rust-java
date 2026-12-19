@@ -1,0 +1,163 @@
+{
+  "requests": 400,
+  "injected_offsets_ms": {
+    "gateway": -85,
+    "orders": 235,
+    "inventory": -173,
+    "pricing": -48,
+    "notify": 83,
+    "ledger": -226
+  },
+  "skewed": {
+    "calls": 2000,
+    "callee_outside_caller_before": 2000,
+    "callee_outside_caller_after": 0,
+    "services": [
+      {
+        "service": "gateway",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.0,
+        "error_ms": 0.0
+      },
+      {
+        "service": "orders",
+        "true_offset_ms": 320,
+        "estimated_offset_ms": 320.037,
+        "error_ms": 0.03699999999997772
+      },
+      {
+        "service": "inventory",
+        "true_offset_ms": -88,
+        "estimated_offset_ms": -87.991,
+        "error_ms": 0.009000000000000341
+      },
+      {
+        "service": "pricing",
+        "true_offset_ms": 37,
+        "estimated_offset_ms": 37.10725,
+        "error_ms": 0.10725000000000051
+      },
+      {
+        "service": "notify",
+        "true_offset_ms": 168,
+        "estimated_offset_ms": 168.114,
+        "error_ms": 0.11400000000000432
+      },
+      {
+        "service": "ledger",
+        "true_offset_ms": -141,
+        "estimated_offset_ms": -140.83225,
+        "error_ms": 0.16775000000001228
+      }
+    ],
+    "largest_error_ms": 0.16775000000001228,
+    "edges": [
+      {
+        "caller": "gateway",
+        "callee": "orders",
+        "offset_ms": 320.037,
+        "error_bound_ms": 0.14375
+      },
+      {
+        "caller": "inventory",
+        "callee": "notify",
+        "offset_ms": 256.105,
+        "error_bound_ms": 0.76725
+      },
+      {
+        "caller": "orders",
+        "callee": "inventory",
+        "offset_ms": -408.028,
+        "error_bound_ms": 0.40975
+      },
+      {
+        "caller": "orders",
+        "callee": "pricing",
+        "offset_ms": -282.92975,
+        "error_bound_ms": 0.3885
+      },
+      {
+        "caller": "pricing",
+        "callee": "ledger",
+        "offset_ms": -177.9395,
+        "error_bound_ms": 0.2815
+      }
+    ]
+  },
+  "synchronised": {
+    "calls": 2000,
+    "callee_outside_caller_before": 0,
+    "callee_outside_caller_after": 0,
+    "services": [
+      {
+        "service": "gateway",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.0,
+        "error_ms": 0.0
+      },
+      {
+        "service": "orders",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.048,
+        "error_ms": 0.048
+      },
+      {
+        "service": "inventory",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.0225,
+        "error_ms": 0.0225
+      },
+      {
+        "service": "pricing",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.11,
+        "error_ms": 0.11
+      },
+      {
+        "service": "notify",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.1635,
+        "error_ms": 0.1635
+      },
+      {
+        "service": "ledger",
+        "true_offset_ms": 0,
+        "estimated_offset_ms": 0.1735,
+        "error_ms": 0.1735
+      }
+    ],
+    "largest_error_ms": 0.1735,
+    "edges": [
+      {
+        "caller": "gateway",
+        "callee": "orders",
+        "offset_ms": 0.048,
+        "error_bound_ms": 0.17625
+      },
+      {
+        "caller": "inventory",
+        "callee": "notify",
+        "offset_ms": 0.141,
+        "error_bound_ms": 1.02025
+      },
+      {
+        "caller": "orders",
+        "callee": "inventory",
+        "offset_ms": -0.0255,
+        "error_bound_ms": 0.50975
+      },
+      {
+        "caller": "orders",
+        "callee": "pricing",
+        "offset_ms": 0.062,
+        "error_bound_ms": 0.47725
+      },
+      {
+        "caller": "pricing",
+        "callee": "ledger",
+        "offset_ms": 0.0635,
+        "error_bound_ms": 0.3595
+      }
+    ]
+  }
+}
