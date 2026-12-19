@@ -1,0 +1,206 @@
+{
+  "requests_per_fault": 300,
+  "latency": [
+    {
+      "fault_in": "gateway",
+      "rank_by_request_time": 1,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "gateway",
+      "first_by_own_time": "gateway",
+      "request_time_excess_ms": {
+        "gateway": 39.1732375,
+        "pricing": -0.017341666666666696,
+        "orders": 0.5591791666666668,
+        "inventory": 0.28709166666666713,
+        "notify": 0.06309166666666646,
+        "ledger": -0.023495833333333167
+      },
+      "own_time_excess_ms": {
+        "gateway": 38.456091666666666,
+        "pricing": -0.038525000000000094,
+        "orders": 0.008358333333333348,
+        "inventory": -0.015654166666666698,
+        "notify": 0.06309166666666646,
+        "ledger": -0.023495833333333167
+      }
+    },
+    {
+      "fault_in": "orders",
+      "rank_by_request_time": 2,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "gateway",
+      "first_by_own_time": "orders",
+      "request_time_excess_ms": {
+        "gateway": 38.81035833333334,
+        "pricing": -0.24965416666666623,
+        "inventory": -0.0705625,
+        "orders": 38.684962500000005,
+        "ledger": -0.021391666666666653,
+        "notify": -0.02407916666666665
+      },
+      "own_time_excess_ms": {
+        "gateway": 0.022895833333333258,
+        "pricing": -0.023950000000000044,
+        "inventory": -0.000345833333333303,
+        "orders": 39.027791666666666,
+        "ledger": -0.021391666666666653,
+        "notify": -0.02407916666666665
+      }
+    },
+    {
+      "fault_in": "inventory",
+      "rank_by_request_time": 2,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "orders",
+      "first_by_own_time": "inventory",
+      "request_time_excess_ms": {
+        "gateway": 39.59866666666667,
+        "pricing": -0.0710374999999999,
+        "inventory": 39.678275,
+        "orders": 39.70548333333334,
+        "notify": 0.00544583333333344,
+        "ledger": -0.0328458333333333
+      },
+      "own_time_excess_ms": {
+        "gateway": -0.06310833333333335,
+        "pricing": 0.0069500000000000456,
+        "inventory": 39.6938375,
+        "orders": -0.028583333333333485,
+        "notify": 0.00544583333333344,
+        "ledger": -0.0328458333333333
+      }
+    },
+    {
+      "fault_in": "pricing",
+      "rank_by_request_time": 1,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "pricing",
+      "first_by_own_time": "pricing",
+      "request_time_excess_ms": {
+        "gateway": 39.4254375,
+        "pricing": 39.89602083333333,
+        "inventory": -0.3219125000000004,
+        "orders": 39.509929166666666,
+        "notify": -0.034283333333333305,
+        "ledger": 0.01236666666666656
+      },
+      "own_time_excess_ms": {
+        "gateway": -0.029166666666666743,
+        "pricing": 40.035941666666666,
+        "inventory": -0.021354166666666514,
+        "orders": -0.017112499999999954,
+        "notify": -0.034283333333333305,
+        "ledger": 0.01236666666666656
+      }
+    },
+    {
+      "fault_in": "notify",
+      "rank_by_request_time": 4,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "gateway",
+      "first_by_own_time": "notify",
+      "request_time_excess_ms": {
+        "pricing": 0.03215833333333376,
+        "gateway": 38.480787500000005,
+        "inventory": 38.42085833333333,
+        "orders": 38.457545833333334,
+        "notify": 38.34189166666667,
+        "ledger": -0.0007958333333333485
+      },
+      "own_time_excess_ms": {
+        "pricing": 0.03550416666666661,
+        "gateway": 0.011099999999999909,
+        "inventory": -0.006295833333333349,
+        "orders": 0.0764083333333333,
+        "notify": 38.34189166666667,
+        "ledger": -0.0007958333333333485
+      }
+    },
+    {
+      "fault_in": "ledger",
+      "rank_by_request_time": 4,
+      "rank_by_own_time": 1,
+      "first_by_request_time": "gateway",
+      "first_by_own_time": "ledger",
+      "request_time_excess_ms": {
+        "gateway": 35.40971666666667,
+        "pricing": 34.98660416666667,
+        "inventory": 0.3120625,
+        "orders": 35.259175,
+        "notify": 0.05957916666666688,
+        "ledger": 34.69124583333333
+      },
+      "own_time_excess_ms": {
+        "gateway": 0.12092083333333335,
+        "pricing": 0.001341666666666697,
+        "inventory": -0.017708333333333257,
+        "orders": -0.008700000000000046,
+        "notify": 0.05957916666666688,
+        "ledger": 34.69124583333333
+      }
+    }
+  ],
+  "errors": [
+    {
+      "fault_in": "gateway",
+      "failed_requests": 47,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "gateway",
+      "rank_by_error_spans": 1,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    },
+    {
+      "fault_in": "orders",
+      "failed_requests": 58,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "orders",
+      "rank_by_error_spans": 2,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    },
+    {
+      "fault_in": "inventory",
+      "failed_requests": 70,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "inventory",
+      "rank_by_error_spans": 3,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    },
+    {
+      "fault_in": "pricing",
+      "failed_requests": 60,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "pricing",
+      "rank_by_error_spans": 3,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    },
+    {
+      "fault_in": "notify",
+      "failed_requests": 58,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "notify",
+      "rank_by_error_spans": 4,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    },
+    {
+      "fault_in": "ledger",
+      "failed_requests": 69,
+      "first_by_error_spans": "gateway",
+      "first_by_origin": "ledger",
+      "rank_by_error_spans": 4,
+      "rank_by_origin": 1,
+      "services_named_by_origin": 1
+    }
+  ],
+  "summary": {
+    "latency_found_by_request_time": 2,
+    "latency_found_by_own_time": 6,
+    "errors_found_by_error_spans": 1,
+    "errors_found_by_origin": 6,
+    "faults": 6
+  }
+}
