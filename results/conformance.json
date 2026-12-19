@@ -1,0 +1,23 @@
+{
+  "headers": 100000,
+  "disagreements": 0,
+  "accepted": {
+    "go": 20284,
+    "python": 20284,
+    "java": 20284,
+    "typescript": 20284,
+    "rust": 20284,
+    "ruby": 20284
+  },
+  "alone_in_its_verdict": {
+    "go": 0,
+    "python": 0,
+    "java": 0,
+    "typescript": 0,
+    "rust": 0,
+    "ruby": 0
+  },
+  "examples": [],
+  "accepting_sets": [],
+  "distinct_headers": 98177
+}
