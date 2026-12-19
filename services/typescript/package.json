@@ -1,0 +1,8 @@
+{
+  "name": "tracenode",
+  "version": "1.0.0",
+  "description": "TypeScript implementation of the trace context spec and service node. No dependencies; needs Node 22.18 or newer.",
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.ts" },
+  "license": "MIT"
+}
