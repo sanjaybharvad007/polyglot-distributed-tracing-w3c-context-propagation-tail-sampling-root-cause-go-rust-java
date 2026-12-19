@@ -37,3 +37,39 @@ and no two of them remove the same set of characters. See finding 1 in the READM
 - No header, or an invalid one: the service starts a new trace with flags `01`. Its server span has no parent.
 - For each call it makes, the service creates a client span and sends
   `00-<trace id>-<client span id>-<flags>`. Flags are passed on unchanged.
+
+## 2. Baggage
+
+The `baggage` header is forwarded unchanged on every outgoing call. One entry is interpreted:
+
+```text
+fault=<service>:<kind>:<percent>:<millis>
+```
+
+`kind` is `latency` or `error`; `percent` is 0-100; `millis` is a non-negative integer. The fault applies
+in the named service to the traces for which
+
+```text
+int(last 8 hex digits of the trace id, base 16) mod 100  <  percent
+```
+
+Because the choice is a function of the trace id, every language computes the same answer, and the load
+generator knows which requests were affected without being told.
+
+- `latency`: the service works `millis` longer.
+- `error`: the service makes no calls and answers 500.
+
+## 3. Service behaviour
+
+`GET /work`:
+
+1. Read the trace context and baggage. Start the server span.
+2. Sleep `work_ms` (plus the fault's time, if it applies).
+3. Unless an error fault applies, call each downstream service in order: start a client span, `GET /work`
+   with `traceparent` and `baggage`, end the span. A reply other than 200, or no reply, makes the client
+   span an error. Later calls are still made.
+4. The server span is an error if the fault says so or if any call failed.
+5. Answer 200 `ok` or 500 `error`.
+6. After the answer has been sent, post the request's spans to the collector, if the trace is sampled.
+
+`GET /health` answers 200.
