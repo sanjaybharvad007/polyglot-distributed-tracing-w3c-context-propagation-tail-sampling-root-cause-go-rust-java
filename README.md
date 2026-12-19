@@ -311,3 +311,60 @@ millisecond. Across a real network it would be larger, and the method's error wi
 | Tail sampling, 5% of healthy traces | 338,000 | 6.8% (6.7 MB) | 113,971 |
 
 The sender is part of the measurement, so these are lower bounds. One run each.
+
+## What did not work
+
+- **The first version of every parser.** Finding 1. Six out of six is the result, and the reason this
+  project has a differential test at all.
+- **Two-write replies in Python and Java.** Finding 3. Both are how the respective standard library's
+  examples look.
+- **The first sampling experiment was wrong and looked fine.** Head sampling kept 77 of 77 failed traces,
+  as good as tail sampling. The fault and the sampling decision were both derived from the last eight
+  digits of the trace id, so "sampled" and "faulty" were the same traces. The three decisions now use
+  three different parts of the id (see the specification, section 5), and the real figure is 8 of 77. The
+  tail sampler had the mirror-image problem: its 3% of healthy traces were all faulty ones, so it kept
+  none of the healthy.
+- **Ranking by request time**, which is what I would have looked at first. Finding 6.
+- **A shared JSON topology file.** Dropped for `key=value` arguments, because Java and Rust would each
+  have needed a JSON reader written for it.
+- **A test's arithmetic, twice.** The collector test expected 9 sampled traces where two of the ten
+  buckets were already kept for other reasons; the code was right.
+
+## Limitations
+
+- **The services do nothing.** They sleep. Costs that depend on real work, payload sizes or connection
+  pools do not appear.
+- **One machine, two cores, no network.** Every latency includes contention between the processes being
+  measured and the one measuring them.
+- **Calls are sequential.** A service calls its downstream services one after another. Parallel calls
+  would make own time harder to define (waiting for two calls at once) and are not handled.
+- **Wall-clock durations.** Span durations come from two wall-clock readings; a clock adjustment during a
+  span would corrupt it. A monotonic clock should be used for durations.
+- **No batching or retry of exports.** One HTTP request to the collector per service request; if it fails
+  the spans are lost. A real exporter buffers and batches.
+- **One collector.** Tail sampling needs all spans of a trace in one place. With several collectors that
+  requires routing by trace id, which is not implemented.
+- **A trace is "finished" after 300 ms of silence.** A trace with a longer pause in it is decided early
+  and its late spans follow the decision. Late spans of a dropped trace are lost even if they contain an
+  error.
+- **`tracestate` is not implemented**, and of the baggage header only the `fault` entry is understood.
+- **The HTTP servers written for Rust and Ruby** handle what this system sends and nothing more: no
+  keep-alive, no request bodies, no chunked encoding.
+- **The TypeScript node's sleep is imprecise.** Node's timers can fire up to a millisecond early or late, so
+  its 1 ms of "work" is the least exact of the six.
+- **The TypeScript node is not type-checked.** Node runs it by stripping the types. Checking it needs
+  `@types/node`, which is not installed here.
+- **The clock-offset method** assumes symmetric delays and a call graph that is a tree.
+- **Each experiment was run once**, without confidence intervals.
+- **The first-version parser results cannot be regenerated** from the current code. The file was recorded
+  at the time; the corrections are visible in each parser's source as a comment at the trim.
+
+## What was not run
+
+- Docker Compose and the CI workflow: written, never executed.
+- The W3C's own trace-context conformance suite.
+- OpenTelemetry, Jaeger, Zipkin or any other real tracing system; nothing here was checked for
+  interoperability with them beyond following the header format.
+- macOS and Windows. The Rust node reads `/dev/urandom` and will not work on Windows.
+- More than six services, more than four concurrent clients, more than a few thousand requests per run.
+- Any service doing real work.
