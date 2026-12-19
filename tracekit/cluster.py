@@ -61,3 +61,60 @@ class Cluster:
         self.dir = pathlib.Path(tempfile.mkdtemp(prefix="polytrace-"))
         self.spans_path = self.dir / "spans.ndjson"
         self.processes = []
+
+    @property
+    def url(self) -> str:
+        return f"http://127.0.0.1:{self.services[self.root]['port']}/work"
+
+    def node_args(self, name: str) -> list:
+        spec = self.services[name]
+        calls = ",".join(f"{peer}:{self.services[peer]['port']}" for peer in spec["calls"])
+        return ["serve", f"name={name}", f"port={spec['port']}", f"work_ms={spec['work_ms']}", f"calls={calls}", f"collector={self.collector_port}",
+                f"offset_ms={self.offsets_ms.get(name, 0)}", f"sampling={self.sampling}", f"tracing={1 if self.tracing else 0}"] + list(spec.get("extra", []))
+
+    def start(self) -> "Cluster":
+        collector = langs.ROOT / "build" / "collector"
+        if not collector.exists():
+            raise OSError(f"{collector} not found: run `make build` first")
+        args = [f"port={self.collector_port}", f"out={self.spans_path}"] + [f"{k}={v}" for k, v in self.collector_args.items()]
+        quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+        self.processes.append(subprocess.Popen([str(collector)] + args, **quiet))
+        for name, spec in self.services.items():
+            self.processes.append(subprocess.Popen(langs.COMMANDS[spec["lang"]] + self.node_args(name), env=langs.env(), **quiet))
+        wait_healthy(self.collector_port)
+        for spec in self.services.values():
+            wait_healthy(spec["port"])
+        return self
+
+    def stop(self) -> None:
+        for p in self.processes:
+            if p.poll() is None:
+                p.kill()
+        for p in self.processes:
+            p.wait()
+        self.processes = []
+
+    def __enter__(self):
+        try:
+            return self.start()
+        except BaseException:
+            self.stop()
+            raise
+
+    def __exit__(self, *exc):
+        self.stop()
+
+    def flush(self, settle: float = 0.4) -> dict:
+        """Wait for exports that are still on their way, decide every buffered trace, return the collector's counters."""
+        time.sleep(settle)
+        urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{self.collector_port}/flush", method="POST")).read()
+        return self.stats()
+
+    def stats(self) -> dict:
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.collector_port}/stats") as r:
+            return json.load(r)
+
+    def spans(self) -> list:
+        if not self.spans_path.exists():
+            return []
+        return [json.loads(line) for line in self.spans_path.read_text().splitlines() if line]
