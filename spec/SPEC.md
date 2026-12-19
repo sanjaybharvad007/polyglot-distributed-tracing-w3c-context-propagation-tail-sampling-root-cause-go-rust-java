@@ -73,3 +73,52 @@ generator knows which requests were affected without being told.
 6. After the answer has been sent, post the request's spans to the collector, if the trace is sampled.
 
 `GET /health` answers 200.
+
+## 4. Spans
+
+One JSON object per line, posted to the collector's `/v1/spans`:
+
+| Field | |
+|---|---|
+| `trace_id` | 32 hex digits |
+| `span_id` | 16 hex digits |
+| `parent_id` | 16 hex digits, or empty |
+| `service` | name of the service that made the span |
+| `kind` | `server` (handling a request) or `client` (waiting for another service) |
+| `peer` | client spans: the service called |
+| `start_us`, `end_us` | microseconds since 1970 |
+| `status` | `ok` or `error` |
+
+Service names contain only `a`-`z`, `0`-`9` and `-`, so no value ever needs escaping.
+
+## 5. Sampling
+
+Three decisions exist, and they use three different parts of the trace id so that none of them is
+correlated with another:
+
+| Decision | Made by | Uses |
+|---|---|---|
+| Which traces a fault applies to | every service | last 8 hex digits |
+| Head sampling (the sampled flag) | the client that starts the trace | hex digits 8-15 |
+| Tail sampling of healthy traces | the collector | first 8 hex digits |
+
+A service exports a trace's spans if the sampled bit of the flags is set (`sampling=propagate`, the
+default). With `sampling=independent:P` each service instead decides for itself, from its own random span
+id, with probability P percent. That mode exists to measure what it breaks.
+
+## 6. Command line
+
+Every node accepts the same arguments:
+
+```text
+<node> parse
+<node> serve name=NAME port=PORT [work_ms=N] [calls=peer:port,peer:port] [collector=PORT]
+             [offset_ms=N] [sampling=propagate:100|independent:P] [tracing=0|1]
+```
+
+`parse` reads header values from standard input, one per line, and prints `ok <trace id> <span id>
+<flags>` or `invalid` for each. `offset_ms` is added to every timestamp the node reports, to imitate a
+wrong clock. `tracing=0` neither sends `traceparent` nor exports spans.
+
+Two nodes have one extra switch each, to bring back a defect that the traces exposed:
+`split_reply=1` (Python) and `nodelay=0` (Java). See finding 3 in the README.
