@@ -69,3 +69,60 @@ of the languages.
 | matplotlib | Figures | Yes |
 | Docker Compose | One container per service | **Written, not run** |
 | GitHub Actions | CI workflow | **Written, not run** |
+
+## Quick start
+
+Needs Go 1.22+, a Rust toolchain, a JDK 17+, Node 22.18+, Ruby 3.0+ and Python 3.10+.
+
+```bash
+pip install -r requirements.txt
+make build              # Go node and collector, Rust node, Java node -> build/
+make test               # every suite in every language
+bash scripts/demo.sh    # start everything, inject a fault, let the traces find it
+```
+
+The demo slows down one service for 15% of requests and prints the slowest request as the six programs
+recorded it:
+
+```text
+gateway                            ############################################################    60.30 ms
+  gateway -> orders                 ###########################################################    59.17 ms
+    orders                          ##########################################################     58.34 ms
+      orders -> inventory            ###########                                                   10.80 ms
+        inventory                     #########                                                     8.43 ms
+          inventory -> notify            ######                                                     5.90 ms
+            notify                         #                                                        1.76 ms
+      orders -> pricing                         ##############################################     46.41 ms
+        pricing                                  ############################################      44.52 ms
+          pricing -> ledger                        ##########################################      41.96 ms
+            ledger                                  #########################################      41.09 ms
+
+Which service makes the slow requests slow?
+  ranked by request time: orders, gateway, ledger, pricing, inventory, notify
+  ranked by own time:     ledger, pricing, orders, inventory, notify, gateway
+```
+
+Running one node by hand:
+
+```bash
+build/tracenode-rust serve name=ledger port=9006 work_ms=1 collector=9000
+echo '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01' | ruby services/ruby/node.rb parse
+```
+
+## The system
+
+```text
+                                   ┌─► inventory (Java) ──────► notify (Ruby)
+ client ─► gateway (Go) ─► orders (Python)
+                                   └─► pricing (TypeScript) ──► ledger (Rust)
+
+ every service ── spans, after replying ──► collector (Go) ──► spans.ndjson ──► DuckDB ──► sql/
+```
+
+A request produces 11 spans: one server span in each of the six services and one client span for each of
+the five calls. The trace id travels in the `traceparent` header. A fault instruction can travel beside it
+in the `baggage` header, which is how the experiments make one chosen service slow or failing without
+restarting anything.
+
+[spec/SPEC.md](spec/SPEC.md) is the document the six nodes implement.
+[docs/design.md](docs/design.md) explains the collector and the analysis.
