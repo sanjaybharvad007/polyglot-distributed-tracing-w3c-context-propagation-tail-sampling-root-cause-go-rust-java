@@ -1,0 +1,37 @@
+# Not run while writing this project (no Docker daemon was available); see the README.
+# One container per service, each from its language's stock image, plus the collector.
+x-node: &node
+  network_mode: host
+  working_dir: /src
+  volumes: [".:/src"]
+
+services:
+  collector:
+    <<: *node
+    image: golang:1.24
+    command: sh -c "cd go && go run ./cmd/collector port=9000 out=/tmp/spans.ndjson mode=tail slow_ms=30 keep_percent=5"
+  gateway:
+    <<: *node
+    image: golang:1.24
+    command: sh -c "cd go && go run ./cmd/tracenode serve name=gateway port=9001 work_ms=1 calls=orders:9002 collector=9000"
+  orders:
+    <<: *node
+    image: python:3.12-slim
+    environment: {PYTHONPATH: services/python}
+    command: python -m tracenode.node serve name=orders port=9002 work_ms=1 calls=inventory:9003,pricing:9004 collector=9000
+  inventory:
+    <<: *node
+    image: eclipse-temurin:21
+    command: sh -c "javac -d /tmp/classes services/java/src/tracenode/*.java && java -cp /tmp/classes tracenode.Node serve name=inventory port=9003 work_ms=1 calls=notify:9005 collector=9000"
+  pricing:
+    <<: *node
+    image: node:22
+    command: node services/typescript/src/node.ts serve name=pricing port=9004 work_ms=1 calls=ledger:9006 collector=9000
+  notify:
+    <<: *node
+    image: ruby:3.3
+    command: ruby services/ruby/node.rb serve name=notify port=9005 work_ms=1 collector=9000
+  ledger:
+    <<: *node
+    image: rust:1.83
+    command: sh -c "cd services/rust && cargo run --release -- serve name=ledger port=9006 work_ms=1 collector=9000"
