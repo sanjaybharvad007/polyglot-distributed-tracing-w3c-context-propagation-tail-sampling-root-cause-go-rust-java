@@ -368,3 +368,73 @@ The sender is part of the measurement, so these are lower bounds. One run each.
 - macOS and Windows. The Rust node reads `/dev/urandom` and will not work on Windows.
 - More than six services, more than four concurrent clients, more than a few thousand requests per run.
 - Any service doing real work.
+
+## Reproducing the numbers
+
+```bash
+make build
+python experiments/run_all.py     # about four minutes; writes results/*.json
+python scripts/report.py          # redraws results/figures/*.png
+```
+
+| File | Experiment | Findings |
+|---|---|---|
+| `results/conformance_first_versions.json` | recorded before the parsers were corrected | 1 |
+| `results/conformance.json` | `experiments/exp_conformance.py` | 1 |
+| `results/propagation.json` | `experiments/exp_propagation.py` | 2, 3, 4 |
+| `results/sampling.json` | `experiments/exp_sampling.py` | 5 |
+| `results/rootcause.json` | `experiments/exp_rootcause.py` | 6 |
+| `results/skew.json` | `experiments/exp_skew.py` | 7 |
+| `results/collector.json` | `experiments/exp_collector.py` | 8 |
+
+Trace ids, faults and generated headers are fixed by seeds. Latencies vary from run to run.
+[docs/experiments.md](docs/experiments.md) gives each experiment's setup.
+
+## Layout
+
+```text
+spec/                 SPEC.md, traceparent_vectors.txt (54 shared vectors)
+go/trace/             Go trace library
+go/cmd/tracenode/     Go service node
+go/cmd/collector/     collector: buffering, tail sampling, stats
+services/python/      Python node
+services/java/        Java node and its test program
+services/typescript/  TypeScript node
+services/rust/        Rust node, with its own HTTP server and client
+services/ruby/        Ruby node, with its own HTTP server
+tracekit/             Python: process harness, load generator, fuzzer, analysis, clock offsets
+sql/                  schema.sql (table and three views), analysis.sql (seven named reports)
+tests/                pytest: conformance across languages, the live system, collector, analysis
+experiments/          one script per experiment
+scripts/              report.py (figures), make_vectors.py, demo.sh
+results/              JSON written by the experiments, figures
+docs/                 design, experiments
+```
+
+## Testing
+
+`make test` runs all of it.
+
+| Suite | Tests | What it covers |
+|---|---|---|
+| Go (`go test`) | 16 | Trace library on the shared vectors; collector with a fake clock: idle detection, each keep reason, late spans, buffer limit, bad input |
+| Rust (`cargo test`) | 8 | Shared vectors, multi-byte input never panics, ids, baggage, bucket |
+| TypeScript (`node --test`) | 7 | Shared vectors, ids, baggage, bucket, span encoding |
+| Java (main-based) | 8 | Shared vectors, the custom strip, ids, baggage, bucket without overflow |
+| Ruby (minitest) | 8 | Shared vectors, anchoring across newlines, ids, baggage, bucket |
+| Python (`pytest`) | 57 | All six parsers on the vectors and against each other; the six-language system as real processes (tree shape, faults, baggage across every hop, unsampled and invalid contexts); every language as root and leaf; the collector process; SQL reports and offset estimation on hand-made spans |
+| **Total** | **104** | |
+
+## References
+
+- W3C. *Trace Context.* Recommendation, 2021.
+- W3C. *Baggage.* Recommendation.
+- Sigelman et al. *Dapper, a Large-Scale Distributed Systems Tracing Infrastructure.* Google, 2010.
+- Kaldor et al. *Canopy: An End-to-End Performance Tracing and Analysis System.* SOSP 2017.
+- McKeeman. *Differential Testing for Software.* Digital Technical Journal, 1998.
+- Nagle. *Congestion Control in IP/TCP Internetworks.* RFC 896, 1984. The algorithm behind finding 3.
+- Mills. *Network Time Protocol.* RFC 5905. The symmetric-delay offset estimate used in finding 7.
+
+## License
+
+MIT
