@@ -126,3 +126,53 @@ restarting anything.
 
 [spec/SPEC.md](spec/SPEC.md) is the document the six nodes implement.
 [docs/design.md](docs/design.md) explains the collector and the analysis.
+
+## Findings
+
+### 1. Six parsers written from one specification disagreed on 3.7% of generated headers
+
+Each language's node was written from the specification, with the parser done the way that language makes
+natural: the built-in trim function, then a pattern or a few comparisons. Then all six were run on the
+same 20,000 generated headers (valid ones with zero to three mutations).
+
+![Headers accepted by the first version of each parser](results/figures/conformance_first_versions.png)
+
+They disagreed on 730 headers. 4,054 of the 20,000 are valid; every first version accepted more than that.
+The cause was the same in all six and different in each: the specification says to remove spaces and tabs
+from the ends, and no language's trim function removes exactly that.
+
+| Language | First version used | Which also removes |
+|---|---|---|
+| Go | `strings.TrimSpace` | all Unicode white space, such as U+2003 and U+0085 |
+| Rust | `str::trim` | the same; Go and Rust behaved identically |
+| Python | `str.strip()` | Unicode white space and the separators U+001C to U+001F |
+| Java | `String.trim()` | every character up to U+0020, including NUL, and no Unicode spaces |
+| TypeScript | `String.prototype.trim()` | Unicode white space and the byte-order mark U+FEFF, which nothing else removes |
+| Ruby | `String#strip` | NUL and ASCII white space, and no Unicode spaces |
+
+A second cause appeared only in Java and TypeScript: in a regular expression `.` does not match a line
+terminator, so a future-version header whose ignored tail contained U+2028 or a carriage return was
+rejected by those two and accepted by the rest.
+
+After replacing each trim with an explicit "spaces and tabs" and letting `.` match everything, the six
+agree on 100,000 of 100,000 headers (98,177 distinct), each accepting the same 20,284. Agreement is not
+proof of correctness. All six also pass 54 vectors whose expected results were written by hand from the
+specification.
+
+Why it matters: when one service accepts a header and the next rejects it, the second starts a new trace,
+and one request becomes two unrelated traces. Nothing fails, and nothing reports it.
+
+### 2. Context survives all six languages under load
+
+3,000 requests from 4 concurrent clients.
+
+| | |
+|---|---|
+| Requests answered 200 | 3,000 of 3,000 |
+| Traces with all 11 spans | 3,000 of 3,000 |
+| Traces arriving in more than one piece | 0 |
+| Calls where the callee's span lies outside the caller's | 0 of 15,500 |
+| Spans rejected by the collector as malformed | 0 |
+
+The last-but-one row includes the 100 warm-up requests. The system test also checks the exact shape of
+the tree: each of the 11 spans has the parent the topology says it should have.
