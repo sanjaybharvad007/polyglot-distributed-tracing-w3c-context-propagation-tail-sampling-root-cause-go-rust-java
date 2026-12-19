@@ -1,0 +1,36 @@
+{
+  "batch_megabytes": 0.239806,
+  "runs": [
+    {
+      "mode": "all",
+      "spans_sent": 440000,
+      "seconds": 1.4685152520005431,
+      "spans_per_second": 299622.3562544499,
+      "spans_received": 440000,
+      "spans_written": 440000,
+      "share_written": 1.0,
+      "max_buffered_spans": 105809,
+      "max_buffered_traces": 9619,
+      "kept_by_reason": {
+        "all": 40000
+      },
+      "output_megabytes": 97.242406
+    },
+    {
+      "mode": "tail",
+      "spans_sent": 440000,
+      "seconds": 1.3033582189991648,
+      "spans_per_second": 337589.4620420404,
+      "spans_received": 440000,
+      "spans_written": 29799,
+      "share_written": 0.067725,
+      "max_buffered_spans": 113971,
+      "max_buffered_traces": 10361,
+      "kept_by_reason": {
+        "error": 802,
+        "sampled": 1907
+      },
+      "output_megabytes": 6.689537
+    }
+  ]
+}
