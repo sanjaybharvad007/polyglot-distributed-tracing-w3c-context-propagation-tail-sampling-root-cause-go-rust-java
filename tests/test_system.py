@@ -116,3 +116,63 @@ def test_collector_counts_agree_with_the_file(run):
     assert stats["spans_written"] == sum(len(v) for v in run["traces"].values()) == stats["spans_received"]
     assert stats["traces_kept"] == len(run["traces"]) == 40 + 60 + 60 + 10
     assert analysis.run(run["con"], "completeness") == [{"traces": 170, "whole": 170, "in_pieces": 0}]
+
+
+@needs_all
+def test_reports_find_the_injected_faults(run):
+    assert analysis.run(run["con"], "error_origin")[0]["service"] == "notify"
+    assert analysis.run(run["con"], "error_spans_by_service")[0]["service"] != "notify"
+    assert analysis.blame_latency(run["con"])["by_self_time"][0] == "pricing"
+    graph = {(r["caller"], r["callee"]): r for r in analysis.run(run["con"], "service_graph")}
+    assert set(graph) == {("gateway", "orders"), ("orders", "inventory"), ("orders", "pricing"), ("inventory", "notify"), ("pricing", "ledger")}
+    assert graph[("inventory", "notify")]["failed"] == sum(load.bucket(r["trace_id"]) < 25 for r in run["failing"])
+
+
+@pytest.mark.parametrize("lang", ["go", "python", "java", "typescript", "rust", "ruby"])
+def test_each_language_works_as_root_and_as_leaf(lang):
+    """Two nodes of the same language: the first has to extract, create spans, inject and export; the second to extract and export."""
+    if not available(lang):
+        pytest.skip(f"{lang} is not installed")
+    with cluster.Cluster(cluster.chain([lang, lang]), work_ms=2) as c:
+        results = load.run(c.url, 6, seed=5) + [load.request(c.url)]
+        failing = load.run(c.url, 4, seed=6, baggage=f"fault=s1-{lang}:error:100:0")
+        c.flush()
+        traces = by_trace(c.spans())
+    assert all(r["status"] == 200 for r in results) and all(r["status"] == 500 for r in failing)
+    assert len(traces) == 11
+    for r in results[:6]:
+        spans = sorted(traces[r["trace_id"]], key=lambda s: (s["service"], s["kind"]))
+        assert [(s["service"], s["kind"], s["peer"]) for s in spans] == [(f"s0-{lang}", "client", f"s1-{lang}"), (f"s0-{lang}", "server", ""), (f"s1-{lang}", "server", "")]
+        client, server, leaf = spans
+        assert server["parent_id"] == "00f067aa0ba902b7" and client["parent_id"] == server["span_id"] and leaf["parent_id"] == client["span_id"]
+        assert server["start_us"] <= client["start_us"] <= leaf["start_us"] <= leaf["end_us"] <= client["end_us"] <= server["end_us"]
+        # Node's timers run on a clock that is refreshed once per loop turn, so a 2 ms timer can fire after little
+        # more than 1 ms of real time. The other five languages sleep for at least what they were asked.
+        assert leaf["end_us"] - leaf["start_us"] >= (1000 if lang == "typescript" else 2000), "the node should have worked for its 2 ms"
+        assert abs(server["start_us"] / 1e6 - __import__("time").time()) < 120, "timestamps are microseconds since 1970"
+
+
+def test_tracing_switched_off_exports_and_injects_nothing():
+    with cluster.Cluster(cluster.chain(["go", "python"]), tracing=False) as c:
+        assert all(r["status"] == 200 for r in load.run(c.url, 5, seed=7))
+        assert c.flush()["spans_received"] == 0
+
+
+def test_independent_sampling_breaks_traces_into_pieces():
+    with cluster.Cluster(cluster.chain(["go", "python", "go", "python"]), sampling="independent:50") as c:
+        load.run(c.url, 80, seed=8)
+        c.flush()
+        con = analysis.connect(c.spans_path)
+    summary = analysis.run(con, "trace_summary")
+    assert 0 < sum(t["spans"] == 7 for t in summary) < 20, "about one trace in sixteen is kept by all four services"
+    assert any(t["fragments"] > 1 for t in summary), "some traces arrive as disconnected pieces"
+
+
+def test_clock_offset_argument_shifts_timestamps():
+    with cluster.Cluster(cluster.chain(["go", "rust"]), offsets_ms={"s1-rust": 500}) as c:
+        r = load.run(c.url, 3, seed=9)
+        c.flush()
+        spans = by_trace(c.spans())[r[0]["trace_id"]]
+    client = next(s for s in spans if s["kind"] == "client")
+    leaf = next(s for s in spans if s["service"] == "s1-rust")
+    assert 499_000 < leaf["start_us"] - client["start_us"] < 520_000
