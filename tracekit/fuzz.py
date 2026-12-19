@@ -48,3 +48,43 @@ def mutate(header: str, rng: random.Random) -> str:
     if kind == 9:
         return header + rng.choice(["-", "-00", "0", "-zz", " -"])                # trailing data
     return header[:pos]                                                           # truncated
+
+
+def generate(n: int, seed: int = 0) -> list:
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        header = valid(rng)
+        for _ in range(rng.choice([0, 1, 1, 1, 2, 2, 3])):
+            header = mutate(header, rng)
+        out.append(header.replace("\n", ""))                                      # one header per line
+    return out
+
+
+def run_parsers(headers: list, languages=None) -> dict:
+    """Each language's verdict for each header."""
+    data = "".join(h + "\n" for h in headers).encode("utf-8")
+    out = {}
+    for lang in languages or langs.LANGUAGES:
+        done = subprocess.run(langs.COMMANDS[lang] + ["parse"], input=data, capture_output=True, env=langs.env(), check=True)
+        lines = done.stdout.decode("utf-8").split("\n")[:-1]
+        if len(lines) != len(headers):
+            raise RuntimeError(f"{lang}: {len(lines)} verdicts for {len(headers)} headers")
+        out[lang] = lines
+    return out
+
+
+def compare(headers: list, verdicts: dict) -> dict:
+    """Where the languages disagree, and which language is alone in its verdict how often."""
+    languages = list(verdicts)
+    disagreements, odd_one_out = [], {lang: 0 for lang in languages}
+    for i, header in enumerate(headers):
+        row = {lang: verdicts[lang][i] for lang in languages}
+        distinct = set(row.values())
+        if len(distinct) > 1:
+            disagreements.append({"header": header, "verdicts": row})
+            for lang in languages:
+                if sum(row[lang] == other for other in row.values()) == 1 and len(distinct) == 2:
+                    odd_one_out[lang] += 1
+    accepted = {lang: sum(v.startswith("ok") for v in verdicts[lang]) for lang in languages}
+    return {"headers": len(headers), "disagreements": len(disagreements), "accepted": accepted, "alone_in_its_verdict": odd_one_out, "examples": disagreements}
