@@ -57,3 +57,38 @@ that will be dropped. The collector reports its high-water mark.
 
 All of this is in `store.go`, which takes its clock and its output as arguments; the tests drive it with a
 fake clock and a buffer.
+
+## Analysis
+
+The collector writes NDJSON; DuckDB reads it. `sql/schema.sql` defines three views that everything else is
+built from:
+
+- `parentless`: spans whose parent is not in the data. A whole trace has exactly one.
+- `calls`: each call seen from both sides, by joining a client span to the server span whose parent it is.
+- `self_time`: a server span's duration minus the durations of the client spans under it.
+
+### Blaming latency
+
+The slowest fifth of traces is compared with the rest. For each service, the mean of its request time and
+the mean of its own time are computed in both groups. A service whose *own* time rises in the slow group
+is doing something slow. A service whose *request* time rises may only be waiting for one that is.
+
+### Blaming errors
+
+An error starts in the service whose request failed although none of its calls did. Every service above
+it also failed, and produced two error spans (its failed call and its failed request) to the origin's one,
+which is why counting error spans points away from the cause.
+
+### Clock offsets
+
+`tracekit/skew.py`. For each caller-callee pair, the offset is the median over calls of
+`midpoint(callee span) - midpoint(caller span)`. Offsets are added up along the call graph from the root.
+The method assumes the request and the reply spend the same time on the wire; the error is half of the
+difference, and cannot exceed half of what the caller waited beyond the callee's work.
+
+## Differential testing
+
+`tracekit/fuzz.py` generates headers by mutating valid ones (so most inputs are near the boundary), runs
+every node in `parse` mode on the same input, and compares verdicts line by line. Nothing in it knows what
+the right answer is. It only finds where the implementations differ, and for six implementations written
+separately, a difference means at least one is wrong.
