@@ -1,0 +1,84 @@
+{
+  "requests": 2000,
+  "slow_threshold_ms": 30,
+  "strategies": [
+    {
+      "strategy": "keep everything",
+      "requests": 2000,
+      "error_traces": 77,
+      "slow_traces": 108,
+      "spans_stored": 22000,
+      "traces_with_any_span": 2000,
+      "traces_whole": 2000,
+      "traces_in_pieces": 0,
+      "error_traces_whole": 77,
+      "slow_traces_whole": 108,
+      "max_buffered_spans_in_collector": 663,
+      "kept_by_reason": {
+        "all": 2000
+      },
+      "error_traces_kept_share": 1.0,
+      "slow_traces_kept_share": 1.0,
+      "share_of_spans_stored": 1.0
+    },
+    {
+      "strategy": "head sampling 10%, decided once and propagated",
+      "requests": 2000,
+      "error_traces": 77,
+      "slow_traces": 108,
+      "spans_stored": 2134,
+      "traces_with_any_span": 194,
+      "traces_whole": 194,
+      "traces_in_pieces": 0,
+      "error_traces_whole": 8,
+      "slow_traces_whole": 11,
+      "max_buffered_spans_in_collector": 143,
+      "kept_by_reason": {
+        "all": 194
+      },
+      "share_of_spans_stored": 0.097,
+      "error_traces_kept_share": 0.1038961038961039,
+      "slow_traces_kept_share": 0.10185185185185185
+    },
+    {
+      "strategy": "10% decided by each service on its own",
+      "requests": 2000,
+      "error_traces": 77,
+      "slow_traces": 108,
+      "spans_stored": 2380,
+      "traces_with_any_span": 999,
+      "traces_whole": 0,
+      "traces_in_pieces": 999,
+      "error_traces_whole": 0,
+      "slow_traces_whole": 0,
+      "max_buffered_spans_in_collector": 101,
+      "kept_by_reason": {
+        "all": 999
+      },
+      "share_of_spans_stored": 0.10818181818181818,
+      "error_traces_kept_share": 0.0,
+      "slow_traces_kept_share": 0.0
+    },
+    {
+      "strategy": "tail sampling: errors, slow traces, 3% of the rest",
+      "requests": 2000,
+      "error_traces": 77,
+      "slow_traces": 108,
+      "spans_stored": 2574,
+      "traces_with_any_span": 234,
+      "traces_whole": 234,
+      "traces_in_pieces": 0,
+      "error_traces_whole": 77,
+      "slow_traces_whole": 108,
+      "max_buffered_spans_in_collector": 674,
+      "kept_by_reason": {
+        "error": 77,
+        "sampled": 49,
+        "slow": 108
+      },
+      "share_of_spans_stored": 0.117,
+      "error_traces_kept_share": 1.0,
+      "slow_traces_kept_share": 1.0
+    }
+  ]
+}
