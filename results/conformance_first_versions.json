@@ -1,0 +1,589 @@
+{
+  "headers": 20000,
+  "disagreements": 730,
+  "accepted": {
+    "go": 4645,
+    "python": 4814,
+    "java": 4453,
+    "typescript": 4647,
+    "rust": 4645,
+    "ruby": 4309
+  },
+  "alone_in_its_verdict": {
+    "go": 0,
+    "python": 8,
+    "java": 16,
+    "typescript": 84,
+    "rust": 0,
+    "ruby": 0
+  },
+  "examples": [
+    {
+      "header": "00-e087835b92558589eaff309cad68386d-070c415ed7e70cad-00\u001c\u000b\u000b",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok e087835b92558589eaff309cad68386d 070c415ed7e70cad 00",
+        "java": "ok e087835b92558589eaff309cad68386d 070c415ed7e70cad 00",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001f01-75f5bc5a21093e201898ec37940be3d4-83b86a4707fb4dad-9a-FF",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 75f5bc5a21093e201898ec37940be3d4 83b86a4707fb4dad 9a",
+        "java": "ok 75f5bc5a21093e201898ec37940be3d4 83b86a4707fb4dad 9a",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u000000-0f4719de8bab15d7fb8728919ff5261a-92754da6e506102c-ff",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "ok 0f4719de8bab15d7fb8728919ff5261a 92754da6e506102c ff",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "ok 0f4719de8bab15d7fb8728919ff5261a 92754da6e506102c ff"
+      }
+    },
+    {
+      "header": "\u200300-6978a8b286d5d47c0ac2d3f7f2598ab7-c3978ce866567922-ff",
+      "verdicts": {
+        "go": "ok 6978a8b286d5d47c0ac2d3f7f2598ab7 c3978ce866567922 ff",
+        "python": "ok 6978a8b286d5d47c0ac2d3f7f2598ab7 c3978ce866567922 ff",
+        "java": "invalid",
+        "typescript": "ok 6978a8b286d5d47c0ac2d3f7f2598ab7 c3978ce866567922 ff",
+        "rust": "ok 6978a8b286d5d47c0ac2d3f7f2598ab7 c3978ce866567922 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u300000-ab502cb8ec7a7d5353e540a6092615a8-0afab2b85a17293f-9a",
+      "verdicts": {
+        "go": "ok ab502cb8ec7a7d5353e540a6092615a8 0afab2b85a17293f 9a",
+        "python": "ok ab502cb8ec7a7d5353e540a6092615a8 0afab2b85a17293f 9a",
+        "java": "invalid",
+        "typescript": "ok ab502cb8ec7a7d5353e540a6092615a8 0afab2b85a17293f 9a",
+        "rust": "ok ab502cb8ec7a7d5353e540a6092615a8 0afab2b85a17293f 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u0000\u000000-b3cd9a5c8fd77c742bdf697b2614d5fe-3e57a639f709a965-9a",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "ok b3cd9a5c8fd77c742bdf697b2614d5fe 3e57a639f709a965 9a",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "ok b3cd9a5c8fd77c742bdf697b2614d5fe 3e57a639f709a965 9a"
+      }
+    },
+    {
+      "header": "00-eefa82d992c7f7a6e962eab8e504ddd2-c54a6f2997b745af-00\u1680\u1680",
+      "verdicts": {
+        "go": "ok eefa82d992c7f7a6e962eab8e504ddd2 c54a6f2997b745af 00",
+        "python": "ok eefa82d992c7f7a6e962eab8e504ddd2 c54a6f2997b745af 00",
+        "java": "invalid",
+        "typescript": "ok eefa82d992c7f7a6e962eab8e504ddd2 c54a6f2997b745af 00",
+        "rust": "ok eefa82d992c7f7a6e962eab8e504ddd2 c54a6f2997b745af 00",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u3000\u300000-aaa2b25628e10c51f9bdc0595fdef363-95ccd7a6256b3654-9a",
+      "verdicts": {
+        "go": "ok aaa2b25628e10c51f9bdc0595fdef363 95ccd7a6256b3654 9a",
+        "python": "ok aaa2b25628e10c51f9bdc0595fdef363 95ccd7a6256b3654 9a",
+        "java": "invalid",
+        "typescript": "ok aaa2b25628e10c51f9bdc0595fdef363 95ccd7a6256b3654 9a",
+        "rust": "ok aaa2b25628e10c51f9bdc0595fdef363 95ccd7a6256b3654 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-3838f26c11eb82996ab8caafbec56789-e48a24468cf6e7e8-9a\ufeff\ufeff",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "invalid",
+        "typescript": "ok 3838f26c11eb82996ab8caafbec56789 e48a24468cf6e7e8 9a",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u3000\u300000-96a94cd36509459e208572fa31a6c06e-407fbadcbd5f4174-ff",
+      "verdicts": {
+        "go": "ok 96a94cd36509459e208572fa31a6c06e 407fbadcbd5f4174 ff",
+        "python": "ok 96a94cd36509459e208572fa31a6c06e 407fbadcbd5f4174 ff",
+        "java": "invalid",
+        "typescript": "ok 96a94cd36509459e208572fa31a6c06e 407fbadcbd5f4174 ff",
+        "rust": "ok 96a94cd36509459e208572fa31a6c06e 407fbadcbd5f4174 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u00a0\u00a000-1882db73cc88b102a66596ac9c795df5-fddab298274e4dad-ff",
+      "verdicts": {
+        "go": "ok 1882db73cc88b102a66596ac9c795df5 fddab298274e4dad ff",
+        "python": "ok 1882db73cc88b102a66596ac9c795df5 fddab298274e4dad ff",
+        "java": "invalid",
+        "typescript": "ok 1882db73cc88b102a66596ac9c795df5 fddab298274e4dad ff",
+        "rust": "ok 1882db73cc88b102a66596ac9c795df5 fddab298274e4dad ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-c082e7a82f1b705011818cbaf2d9fb7d-7ad28351e38d7da0-9a\u0085\u0085",
+      "verdicts": {
+        "go": "ok c082e7a82f1b705011818cbaf2d9fb7d 7ad28351e38d7da0 9a",
+        "python": "ok c082e7a82f1b705011818cbaf2d9fb7d 7ad28351e38d7da0 9a",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok c082e7a82f1b705011818cbaf2d9fb7d 7ad28351e38d7da0 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-7ccbc07c15c63b0b14f203c0a916119d-480485aeab0d7f0f-ff\u1680",
+      "verdicts": {
+        "go": "ok 7ccbc07c15c63b0b14f203c0a916119d 480485aeab0d7f0f ff",
+        "python": "ok 7ccbc07c15c63b0b14f203c0a916119d 480485aeab0d7f0f ff",
+        "java": "invalid",
+        "typescript": "ok 7ccbc07c15c63b0b14f203c0a916119d 480485aeab0d7f0f ff",
+        "rust": "ok 7ccbc07c15c63b0b14f203c0a916119d 480485aeab0d7f0f ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u0085fe-d52c4525e7abac651afd77913d32e7a1-ef239f1d35cb0f89-ff-3",
+      "verdicts": {
+        "go": "ok d52c4525e7abac651afd77913d32e7a1 ef239f1d35cb0f89 ff",
+        "python": "ok d52c4525e7abac651afd77913d32e7a1 ef239f1d35cb0f89 ff",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok d52c4525e7abac651afd77913d32e7a1 ef239f1d35cb0f89 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u008501-e4cf14ca9b68cd2b65107f386a6f1d65-96338ed4d240158c-ff-5--8e6",
+      "verdicts": {
+        "go": "ok e4cf14ca9b68cd2b65107f386a6f1d65 96338ed4d240158c ff",
+        "python": "ok e4cf14ca9b68cd2b65107f386a6f1d65 96338ed4d240158c ff",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok e4cf14ca9b68cd2b65107f386a6f1d65 96338ed4d240158c ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-da3cafb2929e8d6a9a6c8e022893743a-aeeda0b1fb1a894d-ff\u00a0\u00a0",
+      "verdicts": {
+        "go": "ok da3cafb2929e8d6a9a6c8e022893743a aeeda0b1fb1a894d ff",
+        "python": "ok da3cafb2929e8d6a9a6c8e022893743a aeeda0b1fb1a894d ff",
+        "java": "invalid",
+        "typescript": "ok da3cafb2929e8d6a9a6c8e022893743a aeeda0b1fb1a894d ff",
+        "rust": "ok da3cafb2929e8d6a9a6c8e022893743a aeeda0b1fb1a894d ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001c01-f77d72d13671d9a7667d4761d153a017-f30ca6a8ee86d4df-01-1b9e",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok f77d72d13671d9a7667d4761d153a017 f30ca6a8ee86d4df 01",
+        "java": "ok f77d72d13671d9a7667d4761d153a017 f30ca6a8ee86d4df 01",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u168000-aedd4e16bc5c45af00de510e3ff7b77d-58c4681e78672a3d-9a",
+      "verdicts": {
+        "go": "ok aedd4e16bc5c45af00de510e3ff7b77d 58c4681e78672a3d 9a",
+        "python": "ok aedd4e16bc5c45af00de510e3ff7b77d 58c4681e78672a3d 9a",
+        "java": "invalid",
+        "typescript": "ok aedd4e16bc5c45af00de510e3ff7b77d 58c4681e78672a3d 9a",
+        "rust": "ok aedd4e16bc5c45af00de510e3ff7b77d 58c4681e78672a3d 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-88273f47eaa403d50de5af0209fa9d59-8bcc39d162356e87-00\u1680\u1680",
+      "verdicts": {
+        "go": "ok 88273f47eaa403d50de5af0209fa9d59 8bcc39d162356e87 00",
+        "python": "ok 88273f47eaa403d50de5af0209fa9d59 8bcc39d162356e87 00",
+        "java": "invalid",
+        "typescript": "ok 88273f47eaa403d50de5af0209fa9d59 8bcc39d162356e87 00",
+        "rust": "ok 88273f47eaa403d50de5af0209fa9d59 8bcc39d162356e87 00",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "fe-dac0d2c652396849f8b477f8a18eca0f-73d0e3f29592f48e-9a\ufeff\ufeff",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "invalid",
+        "typescript": "ok dac0d2c652396849f8b477f8a18eca0f 73d0e3f29592f48e 9a",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-e7830651d694f032d147eaa5491beaa0-d177f713c19323f0-01\u0000",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "ok e7830651d694f032d147eaa5491beaa0 d177f713c19323f0 01",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "ok e7830651d694f032d147eaa5491beaa0 d177f713c19323f0 01"
+      }
+    },
+    {
+      "header": "\u0085cc-90ded2b74eeb81c152425c15d7232994-c04793ff66091ae7-01-a\u00e9",
+      "verdicts": {
+        "go": "ok 90ded2b74eeb81c152425c15d7232994 c04793ff66091ae7 01",
+        "python": "ok 90ded2b74eeb81c152425c15d7232994 c04793ff66091ae7 01",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok 90ded2b74eeb81c152425c15d7232994 c04793ff66091ae7 01",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-7cc3ce34bf01e6ce4d3b91a63cb271f4-ad0412772c799de3-9a\u2028",
+      "verdicts": {
+        "go": "ok 7cc3ce34bf01e6ce4d3b91a63cb271f4 ad0412772c799de3 9a",
+        "python": "ok 7cc3ce34bf01e6ce4d3b91a63cb271f4 ad0412772c799de3 9a",
+        "java": "invalid",
+        "typescript": "ok 7cc3ce34bf01e6ce4d3b91a63cb271f4 ad0412772c799de3 9a",
+        "rust": "ok 7cc3ce34bf01e6ce4d3b91a63cb271f4 ad0412772c799de3 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u202800-7f8388563e423c83dec391b9a40199b1-69d2213368de0105-9a",
+      "verdicts": {
+        "go": "ok 7f8388563e423c83dec391b9a40199b1 69d2213368de0105 9a",
+        "python": "ok 7f8388563e423c83dec391b9a40199b1 69d2213368de0105 9a",
+        "java": "invalid",
+        "typescript": "ok 7f8388563e423c83dec391b9a40199b1 69d2213368de0105 9a",
+        "rust": "ok 7f8388563e423c83dec391b9a40199b1 69d2213368de0105 9a",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-f497d4bd4088183a335cd352c754da7b-c2f679649bbb7092-00\u00a0",
+      "verdicts": {
+        "go": "ok f497d4bd4088183a335cd352c754da7b c2f679649bbb7092 00",
+        "python": "ok f497d4bd4088183a335cd352c754da7b c2f679649bbb7092 00",
+        "java": "invalid",
+        "typescript": "ok f497d4bd4088183a335cd352c754da7b c2f679649bbb7092 00",
+        "rust": "ok f497d4bd4088183a335cd352c754da7b c2f679649bbb7092 00",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-8b838fd6810928ac8daf1e68d2bb6b72-654e2cb82f267c9d-ff\ufeff\ufeff",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "invalid",
+        "typescript": "ok 8b838fd6810928ac8daf1e68d2bb6b72 654e2cb82f267c9d ff",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001c\u001c00-058a8d2eb69cbe79d716de48a57ff91c-0a194bbdbeb1b91e-00",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 058a8d2eb69cbe79d716de48a57ff91c 0a194bbdbeb1b91e 00",
+        "java": "ok 058a8d2eb69cbe79d716de48a57ff91c 0a194bbdbeb1b91e 00",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u000000-9d7c49f6b0483946d75f831dba58abb5-978ee4a66217659f-00",
+      "verdicts": {
+        "go": "invalid",
+        "python": "invalid",
+        "java": "ok 9d7c49f6b0483946d75f831dba58abb5 978ee4a66217659f 00",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "ok 9d7c49f6b0483946d75f831dba58abb5 978ee4a66217659f 00"
+      }
+    },
+    {
+      "header": "00-155cf902ea8eaed75d8888ce47f55dfc-0e4c16a172d523e3-00\u0085\u0085",
+      "verdicts": {
+        "go": "ok 155cf902ea8eaed75d8888ce47f55dfc 0e4c16a172d523e3 00",
+        "python": "ok 155cf902ea8eaed75d8888ce47f55dfc 0e4c16a172d523e3 00",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok 155cf902ea8eaed75d8888ce47f55dfc 0e4c16a172d523e3 00",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-e57516c84cd620935b59b2445915e04a-c0986d7d0deccac5-00\u2003\u2003",
+      "verdicts": {
+        "go": "ok e57516c84cd620935b59b2445915e04a c0986d7d0deccac5 00",
+        "python": "ok e57516c84cd620935b59b2445915e04a c0986d7d0deccac5 00",
+        "java": "invalid",
+        "typescript": "ok e57516c84cd620935b59b2445915e04a c0986d7d0deccac5 00",
+        "rust": "ok e57516c84cd620935b59b2445915e04a c0986d7d0deccac5 00",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001f\u001f00-e0710e8a3251f78504d30ec11557c3e9-353b79a3b6419514-01",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok e0710e8a3251f78504d30ec11557c3e9 353b79a3b6419514 01",
+        "java": "ok e0710e8a3251f78504d30ec11557c3e9 353b79a3b6419514 01",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-33ed9f25fdcbfd4237d37fad76610186-98344b19cd4d068d-9a\u001c",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 33ed9f25fdcbfd4237d37fad76610186 98344b19cd4d068d 9a",
+        "java": "ok 33ed9f25fdcbfd4237d37fad76610186 98344b19cd4d068d 9a",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u2003\u2003cc-6fbe3d3deeacc7a4d44996ca296675bf-b8e3d4f3aa313b10-ff-",
+      "verdicts": {
+        "go": "ok 6fbe3d3deeacc7a4d44996ca296675bf b8e3d4f3aa313b10 ff",
+        "python": "ok 6fbe3d3deeacc7a4d44996ca296675bf b8e3d4f3aa313b10 ff",
+        "java": "invalid",
+        "typescript": "ok 6fbe3d3deeacc7a4d44996ca296675bf b8e3d4f3aa313b10 ff",
+        "rust": "ok 6fbe3d3deeacc7a4d44996ca296675bf b8e3d4f3aa313b10 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-4dc3ef2ade8840812c72b72c93a20a50-d9ace46663c16c00-ff\u001c\u001c",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 4dc3ef2ade8840812c72b72c93a20a50 d9ace46663c16c00 ff",
+        "java": "ok 4dc3ef2ade8840812c72b72c93a20a50 d9ace46663c16c00 ff",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "00-f49af9c6a5a9052247a573ac25d440f7-9128c8b83df0efe2-ff\u0085",
+      "verdicts": {
+        "go": "ok f49af9c6a5a9052247a573ac25d440f7 9128c8b83df0efe2 ff",
+        "python": "ok f49af9c6a5a9052247a573ac25d440f7 9128c8b83df0efe2 ff",
+        "java": "invalid",
+        "typescript": "invalid",
+        "rust": "ok f49af9c6a5a9052247a573ac25d440f7 9128c8b83df0efe2 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001f\u001fcc-a08749cdace0cd0dda4b7a1e92f64e0b-719e142dff9ef450-9a",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok a08749cdace0cd0dda4b7a1e92f64e0b 719e142dff9ef450 9a",
+        "java": "ok a08749cdace0cd0dda4b7a1e92f64e0b 719e142dff9ef450 9a",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u3000\u300000-9630c493acdd4bd2241671ae9722392e-ff81f8df1a9c1e34-01",
+      "verdicts": {
+        "go": "ok 9630c493acdd4bd2241671ae9722392e ff81f8df1a9c1e34 01",
+        "python": "ok 9630c493acdd4bd2241671ae9722392e ff81f8df1a9c1e34 01",
+        "java": "invalid",
+        "typescript": "ok 9630c493acdd4bd2241671ae9722392e ff81f8df1a9c1e34 01",
+        "rust": "ok 9630c493acdd4bd2241671ae9722392e ff81f8df1a9c1e34 01",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "cc-9e3529cc3f35114e2f4f089040f27fdd-9d6edee6a36632eb-9a\u001f",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 9e3529cc3f35114e2f4f089040f27fdd 9d6edee6a36632eb 9a",
+        "java": "ok 9e3529cc3f35114e2f4f089040f27fdd 9d6edee6a36632eb 9a",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u1680\u1680cc-feb358951ea253d6c3d4fc634cb6d631-e4d6f47b4d6ac931-ff-909a-",
+      "verdicts": {
+        "go": "ok feb358951ea253d6c3d4fc634cb6d631 e4d6f47b4d6ac931 ff",
+        "python": "ok feb358951ea253d6c3d4fc634cb6d631 e4d6f47b4d6ac931 ff",
+        "java": "invalid",
+        "typescript": "ok feb358951ea253d6c3d4fc634cb6d631 e4d6f47b4d6ac931 ff",
+        "rust": "ok feb358951ea253d6c3d4fc634cb6d631 e4d6f47b4d6ac931 ff",
+        "ruby": "invalid"
+      }
+    },
+    {
+      "header": "\u001c00-9439bd3b9c27b395477b4d6beb5ced1f-600273bc161642a1-00",
+      "verdicts": {
+        "go": "invalid",
+        "python": "ok 9439bd3b9c27b395477b4d6beb5ced1f 600273bc161642a1 00",
+        "java": "ok 9439bd3b9c27b395477b4d6beb5ced1f 600273bc161642a1 00",
+        "typescript": "invalid",
+        "rust": "invalid",
+        "ruby": "invalid"
+      }
+    }
+  ],
+  "accepting_sets": [
+    {
+      "accepted_by": [
+        "go",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "count": 318,
+      "examples": [
+        "\u200300-6978a8b286d5d47c0ac2d3f7f2598ab7-c3978ce866567922-ff",
+        "\u300000-ab502cb8ec7a7d5353e540a6092615a8-0afab2b85a17293f-9a",
+        "00-eefa82d992c7f7a6e962eab8e504ddd2-c54a6f2997b745af-00\u1680\u1680",
+        "\u3000\u300000-aaa2b25628e10c51f9bdc0595fdef363-95ccd7a6256b3654-9a",
+        "\u3000\u300000-96a94cd36509459e208572fa31a6c06e-407fbadcbd5f4174-ff"
+      ]
+    },
+    {
+      "accepted_by": [
+        "java",
+        "python"
+      ],
+      "count": 161,
+      "examples": [
+        "00-e087835b92558589eaff309cad68386d-070c415ed7e70cad-00\u001c\u000b\u000b",
+        "\u001f01-75f5bc5a21093e201898ec37940be3d4-83b86a4707fb4dad-9a-FF",
+        "\u001c01-f77d72d13671d9a7667d4761d153a017-f30ca6a8ee86d4df-01-1b9e",
+        "\u001c\u001c00-058a8d2eb69cbe79d716de48a57ff91c-0a194bbdbeb1b91e-00",
+        "\u001f\u001f00-e0710e8a3251f78504d30ec11557c3e9-353b79a3b6419514-01"
+      ]
+    },
+    {
+      "accepted_by": [
+        "typescript"
+      ],
+      "count": 84,
+      "examples": [
+        "00-3838f26c11eb82996ab8caafbec56789-e48a24468cf6e7e8-9a\ufeff\ufeff",
+        "fe-dac0d2c652396849f8b477f8a18eca0f-73d0e3f29592f48e-9a\ufeff\ufeff",
+        "00-8b838fd6810928ac8daf1e68d2bb6b72-654e2cb82f267c9d-ff\ufeff\ufeff",
+        "\ufeff00-c991b4ab811a85850306df89b0cfa81e-724ac0b12bd40eda-ff",
+        "00-fa0764645b8109fcc873198d697c045d-ab029b137797833c-9a\ufeff\ufeff"
+      ]
+    },
+    {
+      "accepted_by": [
+        "go",
+        "python",
+        "rust"
+      ],
+      "count": 79,
+      "examples": [
+        "00-c082e7a82f1b705011818cbaf2d9fb7d-7ad28351e38d7da0-9a\u0085\u0085",
+        "\u0085fe-d52c4525e7abac651afd77913d32e7a1-ef239f1d35cb0f89-ff-3",
+        "\u008501-e4cf14ca9b68cd2b65107f386a6f1d65-96338ed4d240158c-ff-5--8e6",
+        "\u0085cc-90ded2b74eeb81c152425c15d7232994-c04793ff66091ae7-01-a\u00e9",
+        "00-155cf902ea8eaed75d8888ce47f55dfc-0e4c16a172d523e3-00\u0085\u0085"
+      ]
+    },
+    {
+      "accepted_by": [
+        "java",
+        "ruby"
+      ],
+      "count": 61,
+      "examples": [
+        "\u000000-0f4719de8bab15d7fb8728919ff5261a-92754da6e506102c-ff",
+        "\u0000\u000000-b3cd9a5c8fd77c742bdf697b2614d5fe-3e57a639f709a965-9a",
+        "00-e7830651d694f032d147eaa5491beaa0-d177f713c19323f0-01\u0000",
+        "\u000000-9d7c49f6b0483946d75f831dba58abb5-978ee4a66217659f-00",
+        "\u0000\u0000cc-b88fab246302729804c62fece3508afe-8a83f4ec95be9b65-9a-\u001f\u001f"
+      ]
+    },
+    {
+      "accepted_by": [
+        "go",
+        "python",
+        "ruby",
+        "rust",
+        "typescript"
+      ],
+      "count": 15,
+      "examples": [
+        "01-5b6a5426ed9ecb31011e59f14b2f196d-c4326384584cc72d-ff-\u0085",
+        "cc-107763f78cafbcb32299d944c53a399b-f23040662f3da5ed-9a-8ab77f00\u0085",
+        "cc-e368eb0071ae4447d3b92452d06e548d-8348218a1d578783-00-0\u2028",
+        "fe-c62f6a08a5a34df6fa821c8fa1bf4d4f-f6275930132a08c4-00-8fe3\u2028\u2028",
+        "01-2b19029b3ce0d8ad146c6af334113ceb-a0adfe34fe2d95c3-9a-d319\u0085\u0085"
+      ]
+    },
+    {
+      "accepted_by": [
+        "python"
+      ],
+      "count": 8,
+      "examples": [
+        "\u008500-fd6dd2f9c64eb822a89950a3caad5716-a07c618e3fc59580-ff\u001c\u001c",
+        "\u00a0\u00a000-82a1d3bf7b9df06d2b7761a6ea4a69d3-4f5ce3e34ada2bd6-00\u001c\u001c",
+        "\u2003\u200300-a4ff12fd160edc78c13e7479845c5460-c2091bdee063c560-ff\u001c",
+        "\u001f00-1b21bb3b8ff8112c2bdce11780bed2cb-7c49369139ae05bf-ff\u1680",
+        "\u001f\u0085\u0085fe-9819acd95f8ef67f6b434ba4d4a461db-c477844131b1afe8-9a-184"
+      ]
+    },
+    {
+      "accepted_by": [
+        "go",
+        "python",
+        "ruby",
+        "rust"
+      ],
+      "count": 3,
+      "examples": [
+        "01-f3f9c4dea9576501ea2e93072185536f-fbc95177134f82a8-00-a\ra",
+        "01-0942dab71090a00adf49d3ef33b50249-98f56ef16b3ae3d4-01-0\r8bd",
+        "01-c801a1491235521238420580c0252080-b1ed731c462df0bd-9a-5a96cc\r -"
+      ]
+    },
+    {
+      "accepted_by": [
+        "java"
+      ],
+      "count": 1,
+      "examples": [
+        "\u000000-4f8d1c7193bb8e3357ba827a26cfc125-fc838eab47b24bba-00\u001f"
+      ]
+    }
+  ]
+}
